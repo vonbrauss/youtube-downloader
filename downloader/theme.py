@@ -30,6 +30,7 @@ QCheckBox::indicator { width: 17px; height: 17px; background: #121821; border: 1
 QCheckBox::indicator:checked { background: #79ddc2; border-color: #79ddc2; image: url(:/qt-project.org/styles/commonstyle/images/standardbutton-apply-16.png); }
 QProgressBar { background: #303a48; border: 0; border-radius: 3px; min-height: 5px; max-height: 5px; color: transparent; }
 QProgressBar::chunk { background: #79ddc2; border-radius: 3px; }
+QWidget#settingsPage { background: #1a202a; }
 QTabWidget::pane { border: 1px solid #303b4b; border-radius: 8px; background: #1a202a; }
 QTabBar::tab { background: transparent; color: #95a2b5; padding: 12px 16px; border-bottom: 2px solid transparent; }
 QTabBar::tab:selected { color: #79ddc2; border-bottom-color: #79ddc2; }

@@ -64,6 +64,7 @@ class SettingsDialog(QDialog):
 
     def form_tab(self, title):
         content = QWidget()
+        content.setObjectName("settingsPage")
         layout = QVBoxLayout(content)
         layout.setContentsMargins(20, 20, 20, 20)
         form = QFormLayout()
@@ -173,6 +174,7 @@ class SettingsDialog(QDialog):
 
     def advanced_tab(self, settings):
         content = QWidget()
+        content.setObjectName("settingsPage")
         layout = QVBoxLayout(content)
         layout.setContentsMargins(18, 18, 18, 18)
         layout.addWidget(note("All installed yt-dlp options are available below. Advanced arguments override app defaults and are passed directly without a shell. Options such as --exec still run programs through yt-dlp."))

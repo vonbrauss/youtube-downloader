@@ -54,3 +54,28 @@ def test_queue_row_displays_selected_resolution(app):
     app.processEvents()
     assert row.quality.text() == "Selected 1920×1080"
     assert row.quality.isVisible()
+
+
+def test_settings_pages_keep_dark_background(app):
+    from PySide6.QtGui import QColor, QPalette
+
+    original_palette = app.palette()
+    original_style = app.styleSheet()
+    try:
+        for background in ("#ffffff", "#303030"):
+            palette = QPalette(original_palette)
+            palette.setColor(QPalette.ColorRole.Window, QColor(background))
+            app.setPalette(palette)
+            app.setStyleSheet(STYLE)
+            dialog = SettingsDialog(Settings(), "", "")
+            dialog.show()
+            for index in range(dialog.tabs.count()):
+                dialog.tabs.setCurrentIndex(index)
+                app.processEvents()
+                # Sample the empty margin inside each rendered page.
+                image = dialog.tabs.currentWidget().grab().toImage()
+                assert image.pixelColor(8, 8).name() == "#1a202a"
+            dialog.close()
+    finally:
+        app.setPalette(original_palette)
+        app.setStyleSheet(original_style)
